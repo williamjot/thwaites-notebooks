@@ -13,10 +13,10 @@ O site reúne, em formato navegável com código, equações e saídas reproduz�
 Entenda o contexto científico da Geleira Thwaites, como configurar o ambiente local e como citar este trabalho.
 :::
 
-:::{grid-item-card} Cadernos passo a passo (00–09)
+:::{grid-item-card} Cadernos passo a passo (00–10)
 :link: example_notebooks/00_introducao_thwaites_icesat2
 :link-type: doc
-Dez notebooks interativos cobrindo do controle de qualidade do ATL06 ao fechamento de massa e ao modelo de efeitos fixos ICESat × ICESat-2.
+Onze notebooks interativos cobrindo do controle de qualidade do ATL06 ao fechamento de massa, simulação com dados reais e reprodução completa do projeto.
 :::
 
 :::{grid-item-card} Cadernos de estudo e exercícios
@@ -49,7 +49,7 @@ getting_started/citacao
 
 ```{toctree}
 :maxdepth: 2
-:caption: Cadernos da cadeia (00–09)
+:caption: Cadernos da cadeia (00–10)
 
 example_notebooks/00_introducao_thwaites_icesat2
 example_notebooks/01_atl06_controle_qualidade
@@ -61,6 +61,7 @@ example_notebooks/06_balanco_entrada_saida
 example_notebooks/07_gravimetria_grace_fechamento
 example_notebooks/08_icesat_vs_icesat2_efeitos_fixos
 example_notebooks/09_linhas_de_fluxo_registro_multimissao
+example_notebooks/10_reproducao_completa_do_projeto
 ```
 
 ```{toctree}
