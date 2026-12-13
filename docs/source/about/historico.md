@@ -1,0 +1,17 @@
+# Histórico e publicações
+
+## Publicação no Read the Docs (igual ao `icepyx`)
+
+Este repositório já inclui `.readthedocs.yaml` e `docs/requirements.txt` prontos para publicação gratuita no [Read the Docs](https://readthedocs.org/):
+
+1. Publique a pasta `NOTEBOOK` como repositório no GitHub.
+2. No painel do Read the Docs, clique em **Import a Project** e selecione o repositório.
+3. O Read the Docs detecta automaticamente `.readthedocs.yaml`, instala `docs/requirements.txt` e publica o site em `https://<nome-do-projeto>.readthedocs.io/`.
+
+## Publicação alternativa no GitHub Pages
+
+O workflow `.github/workflows/docs.yml` permite publicar o mesmo site automaticamente em `https://<usuario>.github.io/<repositorio>/` bastando ativar **Settings → Pages → Source: GitHub Actions**.
+
+## Linha do tempo
+
+- **2026.1 (Dezembro 2026):** estruturação inicial do portal Sphinx + `sphinx_rtd_theme` + `myst-nb`, integrando os 10 cadernos didáticos (`00`–`09`) e os 4 cadernos de estudo (Física/Matemática e Estatística com soluções) do repositório `thwaites-dynamic-thinning`.

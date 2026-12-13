@@ -1,0 +1,53 @@
+/* Ajustes visuais inspirados na documentação do icepyx (Read the Docs + MyST-NB) */
+
+/* Área de conteúdo ligeiramente mais larga para tabelas e figuras de notebooks */
+.wy-nav-content {
+    max-width: 1020px;
+}
+
+/* Células de código e saídas de notebook com bordas limpas */
+div.cell {
+    margin-bottom: 1.1rem;
+}
+
+div.cell_input {
+    border: 1px solid #d8dee4;
+    border-radius: 4px;
+    background-color: #f8fafc;
+}
+
+div.cell_output {
+    padding-left: 0.4rem;
+    border-left: 3px solid #cbd5e1;
+    margin-top: 0.35rem;
+}
+
+div.cell_output img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+/* Tabelas pandas renderizadas pelos notebooks */
+div.cell_output table.dataframe {
+    font-size: 0.86rem;
+    border-collapse: collapse;
+    margin: 0.6rem 0;
+}
+
+div.cell_output table.dataframe th,
+div.cell_output table.dataframe td {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid #d0d7de;
+}
+
+div.cell_output table.dataframe thead th {
+    background-color: #eef2f6;
+    font-weight: 600;
+}
+
+/* Equações com rolagem horizontal segura em telas estreitas */
+.math {
+    overflow-x: auto;
+    overflow-y: hidden;
+}

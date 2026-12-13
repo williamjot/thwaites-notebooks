@@ -1,0 +1,16 @@
+# Ambiente virtual local
+.venv/
+__pycache__/
+*.pyc
+
+# Saída gerada pelo Sphinx
+docs/build/
+_build/
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter_cache/
+
+# Sistema
+.DS_Store
+Thumbs.db
