@@ -15,7 +15,7 @@ NOTEBOOK/
 ├── .github/workflows/docs.yml     # Publicação automática opcional no GitHub Pages
 ├── construir_site.ps1             # Sincroniza notebooks, gera os 45 .ipynb e compila o HTML
 ├── abrir_jupyter.ps1              # Abre todos os 59 cadernos (.ipynb) para edição no Jupyter
-├── sincronizar_notebooks.py       # Copia os 14 .ipynb didáticos/estudo de ../thwaites-dynamic-thinning/notebooks/
+├── sincronizar_notebooks.py       # Copia os 15 .ipynb didáticos/estudo de ../thwaites-dynamic-thinning/notebooks/
 ├── gerar_notebooks_scripts.py     # Converte os 45 scripts .py da cadeia em .ipynb editáveis por função
 ├── portal/                        # Monta a seção do derretimento basal a cada build
 │   ├── fontes.py                  #   onde achar cada repositório de origem e em que commit ele está
@@ -30,7 +30,7 @@ NOTEBOOK/
     │   ├── index.md               # Página inicial e navegação lateral (toctree)
     │   ├── _static/custom.css     # Ajustes visuais para células de notebook e tabelas
     │   ├── getting_started/       # Origem, instalação e citação
-    │   ├── example_notebooks/     # Cadernos didáticos (00–09)
+    │   ├── example_notebooks/     # Cadernos didáticos (00–10)
     │   ├── estudo/                # Cadernos de física/matemática e estatística (+ soluções)
     │   ├── cadeia_scripts/        # 45 scripts da cadeia convertidos em .ipynb editáveis
     │   ├── derretimento_basal/    # index.md e arquitetura.md à mão; o resto é gerado (no .gitignore)

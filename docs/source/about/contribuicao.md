@@ -18,12 +18,11 @@
 - `python -m pytest tests` confere que cada caderno de código tem a mesma árvore sintática do
   arquivo de origem e que a seção cobre todos os scripts e cadernos do repositório.
 
-```{warning}
-Os cadernos 01–09 do afinamento dinâmico em `docs/source/example_notebooks/` foram editados aqui
-(seções "Simulação com dados reais do projeto") e **diferem** dos originais em
-`thwaites-dynamic-thinning/notebooks/`. Rodar `sincronizar_notebooks.py` (que `construir_site.ps1`
-chama) copia os originais por cima e apaga essas seções. Antes de sincronizar, leve as seções para
-o repositório de origem ou desfaça a cópia com `git checkout -- docs/source/example_notebooks`.
+```{note}
+Os cadernos do afinamento dinâmico em `docs/source/example_notebooks/` e `docs/source/estudo/` são
+cópias de `thwaites-dynamic-thinning/notebooks/`, feitas por `sincronizar_notebooks.py` (que
+`construir_site.ps1` chama). Edite-os **na origem**, execute-os lá e sincronize: uma edição feita só
+aqui é apagada na próxima sincronização.
 ```
 
 ## Regras de integridade científica
