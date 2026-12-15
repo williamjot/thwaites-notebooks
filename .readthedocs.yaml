@@ -5,6 +5,10 @@ build:
   os: ubuntu-24.04
   tools:
     python: "3.11"
+  jobs:
+    # a seção do derretimento basal é lida deste repositório no build (portal/fontes.py)
+    post_checkout:
+      - git clone --depth 1 https://github.com/williamjot/thwaites-basal-melt-icesat2.git _externos/thwaites-basal-melt-icesat2
 
 sphinx:
   configuration: docs/source/conf.py

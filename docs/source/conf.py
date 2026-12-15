@@ -2,11 +2,26 @@
 
 Arquitetura baseada no mesmo stack de documentação científica do icepyx
 (sphinx + sphinx_rtd_theme + myst_nb + sphinx_design + sphinx_copybutton).
+
+A seção "Derretimento basal" é montada aqui, no início de cada build, a partir do repositório
+thwaites-basal-melt-icesat2 (ver portal/derretimento_basal.py e portal/fontes.py). As páginas
+geradas ficam no .gitignore: o portal não guarda cópia dos cadernos nem do código daquele
+repositório.
 """
 from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
+
+_AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(_AQUI.parents[1]))          # raiz do portal, para importar portal/
+
+from portal import derretimento_basal  # noqa: E402
+
+_BASAL = derretimento_basal.montar(_AQUI / "derretimento_basal")
+print(f"[portal] derretimento basal: {len(_BASAL.cadernos)} cadernos e {len(_BASAL.codigo)} arquivos "
+      f"de código lidos de {_BASAL.raiz} ({_BASAL.commit[:7] or 'sem git'})")
 
 # -- Informações do projeto --------------------------------------------------
 project = "Thwaites — Cadernos ICESat-2"
@@ -44,6 +59,12 @@ myst_enable_extensions = [
     "substitution",
     "tasklist",
 ]
+
+# Usadas nas páginas escritas à mão da seção do derretimento basal ({{ basal_origem }}).
+myst_substitutions = {
+    "basal_origem": _BASAL.origem_md,
+    "basal_repo": f"[`{derretimento_basal.FONTE.nome}`]({derretimento_basal.FONTE.url})",
+}
 
 # Não reexecutar os notebooks durante o build do site: usa as saídas e gráficos
 # já salvos em cada .ipynb (dispensa dados brutos pesados no Read the Docs).

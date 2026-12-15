@@ -14,3 +14,14 @@ _build/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Seção do derretimento basal: gerada a cada build a partir de thwaites-basal-melt-icesat2
+# (portal/derretimento_basal.py). Só index.md e arquitetura.md são escritos à mão.
+docs/source/derretimento_basal/cadernos/
+docs/source/derretimento_basal/codigo/
+docs/source/derretimento_basal/mapa_etapas.md
+docs/source/derretimento_basal/fluxo_etapas.md
+
+# Clones dos repositórios de origem feitos pelo GitHub Actions e pelo Read the Docs
+_externos/
+.pytest_cache/

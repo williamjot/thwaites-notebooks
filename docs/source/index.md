@@ -1,8 +1,9 @@
 # Geleira Thwaites — Cadernos e Documentação ICESat-2
 
-Bem-vindo à documentação interativa em estilo **Read the Docs** dos cadernos (*Jupyter Notebooks*) do projeto **THWAITES-PROJECT** (*Afinamento dinâmico e balanço de massa do gelo aterrado da Geleira Thwaites, 2003–2026*).
+Bem-vindo à documentação interativa em estilo **Read the Docs** dos cadernos (*Jupyter Notebooks*) do projeto **THWAITES-PROJECT**. O portal reúne dois repositórios:
 
-O site reúne, em formato navegável com código, equações e saídas reproduzíveis, a trilha didática completa do processamento de altimetria laser orbital (**ICESat-2 ATL06 r007** e **ICESat/GLAS GLAH12 r34**), interpolação geoestatística (**KED**), fechamento de massa multimétodo (**altimetria**, **GRACE-FO** e **entrada–saída**) e exercícios de física, matemática e estatística.
+- **Afinamento dinâmico e balanço de massa do gelo aterrado, 2003–2026** (`thwaites-dynamic-thinning`): a trilha didática do processamento de altimetria laser orbital (**ICESat-2 ATL06 r007** e **ICESat/GLAS GLAH12 r34**), interpolação geoestatística (**KED**), fechamento de massa multimétodo (**altimetria**, **GRACE-FO** e **entrada–saída**) e exercícios de física, matemática e estatística;
+- **Derretimento basal perto da linha de aterramento, 2019–2026** (`thwaites-basal-melt-icesat2`): derretimento lagrangiano do gelo flutuante com o ICESat-2, com uma caixa de fluxo euleriana como controle independente.
 
 ::::{grid} 1 2 2 2
 :gutter: 3
@@ -36,6 +37,12 @@ Todos os 45 scripts Python da cadeia (`scripts/`, `analises/`, `figuras/dados/`)
 :link-type: doc
 Mapa da cadeia `dado → script → tabela → figura`, constantes físicas compartilhadas (`thwaites_dyn`) e ecossistema dos repositórios.
 :::
+
+:::{grid-item-card} Derretimento basal
+:link: derretimento_basal/index
+:link-type: doc
+Cadernos 00–07, trilha de estudo, scripts e biblioteca, fluxo e mapa das etapas do `thwaites-basal-melt-icesat2`, lidos do repositório a cada build.
+:::
 ::::
 
 ```{toctree}
@@ -49,7 +56,7 @@ getting_started/citacao
 
 ```{toctree}
 :maxdepth: 2
-:caption: Cadernos da cadeia (00–10)
+:caption: Afinamento dinâmico: cadernos (00–10)
 
 example_notebooks/00_introducao_thwaites_icesat2
 example_notebooks/01_atl06_controle_qualidade
@@ -66,7 +73,7 @@ example_notebooks/10_reproducao_completa_do_projeto
 
 ```{toctree}
 :maxdepth: 2
-:caption: Cadernos de estudo
+:caption: Afinamento dinâmico: estudo
 
 estudo/01_fisica_e_matematica
 estudo/02_estatistica
@@ -76,9 +83,21 @@ estudo/solucoes/02_estatistica
 
 ```{toctree}
 :maxdepth: 2
-:caption: Cadernos da cadeia (45 scripts)
+:caption: Afinamento dinâmico: scripts (45)
 
 cadeia_scripts/index
+```
+
+```{toctree}
+:maxdepth: 2
+:caption: Derretimento basal
+
+derretimento_basal/index
+derretimento_basal/cadernos/README
+derretimento_basal/codigo/index
+derretimento_basal/fluxo_etapas
+derretimento_basal/mapa_etapas
+derretimento_basal/arquitetura
 ```
 
 ```{toctree}

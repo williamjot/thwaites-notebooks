@@ -6,6 +6,12 @@ Se você utilizar a metodologia, os scripts ou estes cadernos didáticos, cite o
 
 > Jota, W. (2026). *Afinamento dinâmico e balanço de massa do gelo aterrado da Geleira Thwaites (2003–2026)*. Trabalho de Conclusão de Curso, Instituto de Geociências, Universidade de Brasília. Repositório `thwaites-dynamic-thinning`.
 
+## Derretimento basal
+
+Para os cadernos e o código do derretimento basal, cite o repositório (metadados em `CITATION.cff`):
+
+> Jota, W. (2026). *thwaites-basal-melt-icesat2: ICESat-2 Lagrangian basal melt near the grounding line of Thwaites Glacier, 2019–2026*. Instituto de Geociências, Universidade de Brasília. https://github.com/williamjot/thwaites-basal-melt-icesat2
+
 ## Principais conjuntos de dados públicos utilizados
 
 - **ICESat-2 ATL06 (v7):** Smith, B. et al. (2025). *ATLAS/ICESat-2 L3A Land Ice Height, Version 7*. NASA NSIDC DAAC. DOI: `10.5067/ATLAS/ATL06.007`.

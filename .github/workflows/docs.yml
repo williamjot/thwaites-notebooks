@@ -1,9 +1,16 @@
 name: Publicar documentação (GitHub Pages)
 
+# O site é refeito quando este repositório muda, uma vez por dia e quando um repositório de origem
+# avisa que mudou (repository_dispatch "cadernos-atualizados", enviado pelo
+# thwaites-basal-melt-icesat2). A seção do derretimento basal é lida daquele repositório no build.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+  repository_dispatch:
+    types: [cadernos-atualizados]
 
 permissions:
   contents: read
@@ -17,15 +24,24 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      THWAITES_BASAL_MELT: ${{ github.workspace }}/_externos/thwaites-basal-melt-icesat2
     steps:
       - uses: actions/checkout@v4
+      - name: Baixar thwaites-basal-melt-icesat2 (fonte da seção Derretimento basal)
+        uses: actions/checkout@v4
+        with:
+          repository: williamjot/thwaites-basal-melt-icesat2
+          path: _externos/thwaites-basal-melt-icesat2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Instalar dependências Sphinx
-        run: pip install -r docs/requirements.txt
-      - name: Compilar site HTML
-        run: sphinx-build -b html docs/source docs/build/html
+      - name: Instalar dependências
+        run: pip install -r docs/requirements.txt pytest
+      - name: Conferir o montador do portal
+        run: python -m pytest -q tests
+      - name: Compilar site HTML (aviso vira erro)
+        run: sphinx-build -W --keep-going -b html docs/source docs/build/html
       - name: Enviar artefato do Pages
         uses: actions/upload-pages-artifact@v3
         with:

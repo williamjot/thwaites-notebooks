@@ -15,3 +15,5 @@ O workflow `.github/workflows/docs.yml` permite publicar o mesmo site automatica
 ## Linha do tempo
 
 - **2026.1 (Dezembro 2026):** estruturação inicial do portal Sphinx + `sphinx_rtd_theme` + `myst-nb`, integrando os 10 cadernos didáticos (`00`–`09`) e os 4 cadernos de estudo (Física/Matemática e Estatística com soluções) do repositório `thwaites-dynamic-thinning`.
+
+- **2026.2 (Dezembro 2026):** seção **Derretimento basal**, lida de `thwaites-basal-melt-icesat2` a cada build: cadernos 00–07, trilha de estudo e soluções, um caderno de leitura por script e por módulo da biblioteca, fluxo das etapas (do `Snakefile`) e mapa das etapas. O site passa a ser refeito também uma vez por dia e quando aquele repositório avisa que mudou. O antigo site próprio do derretimento basal redireciona para cá.

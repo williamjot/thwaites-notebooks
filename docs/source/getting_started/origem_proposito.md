@@ -17,3 +17,7 @@ Para garantir robustez física e diagnosticar incertezas sistemáticas, o balan�
 3. **Método de entrada e saída (IOM):** diferença entre balanço de massa superficial (SMB) a montante de um portão recuado a 10 km da linha de aterramento e descarga sólida através do portão (espessura BedMachine v4.1 atualizada com $\mathrm{d}h/\mathrm{d}t$ e velocidade ITS_LIVE v2 calibrada com Sentinel-1).
 
 A evolução histórica do afinamento dinâmico (2003–2009 vs. 2018–2026) é avaliada via **modelo de efeitos fixos** (IRLS de Huber + bootstrap em dois níveis) combinando **ICESat/GLAS (GLAH12 r34)** e **ICESat-2**, contextualizada temporalmente de 1994 a 2020 pelo registro multimissão **ITS_LIVE (NSIDC-0782)**.
+
+## Derretimento basal perto da linha de aterramento
+
+A seção [Derretimento basal](../derretimento_basal/index.md) trata de outra pergunta, no mesmo sistema: quanto gelo derrete por baixo da parte flutuante da Thwaites, no tronco principal e na Thwaites Eastern Ice Shelf, até 20 km a jusante da linha de aterramento, de 2019 a 2026. O derretimento é estimado em referencial lagrangiano a partir da espessura hidrostática do ICESat-2 e conferido por uma caixa de fluxo euleriana independente; todo teste foi pré-registrado antes de rodar.
