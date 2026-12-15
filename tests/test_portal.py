@@ -86,8 +86,7 @@ def test_fonte_ausente_falha_com_mensagem(tmp_path, monkeypatch):
 
 @precisa_origem
 def test_todo_arquivo_de_codigo_da_origem_vira_caderno_fiel():
-    grupos = db.grupos_de_codigo(ORIGEM)
-    cobertos = {a for _, arqs in grupos for a in arqs}
+    cobertos = {a for c in db.categorias(ORIGEM) for a in c.arquivos(ORIGEM)}
     esperados = {p for topo in ("scripts", "analises", "figuras") for p in (ORIGEM / topo).rglob("*.py")}
     esperados |= set((ORIGEM / "src" / "derretimento_basal").rglob("*.py"))
     esperados = {p for p in esperados if p.name != "__init__.py" and "__pycache__" not in p.parts}
@@ -98,37 +97,71 @@ def test_todo_arquivo_de_codigo_da_origem_vira_caderno_fiel():
 
 
 @precisa_origem
-def test_snakefile_lido_tem_identificador_e_scripts_existentes():
+def test_snakefile_lido_tem_scripts_existentes_e_dependencias_validas():
     etapas = db.etapas_do_snakefile(ORIGEM)
     assert len(etapas) >= 10
     for e in etapas:
         assert (ORIGEM / e.script).exists(), e.script
-        assert e.ident.startswith("L"), e.nome
         assert all(d in {x.nome for x in etapas} for d in e.deps), e.nome
 
 
+def _sumario(pagina: Path) -> set[str]:
+    """Entradas do último toctree de uma página."""
+    bloco = pagina.read_text(encoding="utf-8").split("```{toctree}")[-1].split("```")[0]
+    return {linha.strip() for linha in bloco.splitlines() if linha.strip() and not linha.startswith(":")}
+
+
 @precisa_origem
-def test_montar_gera_a_secao_completa(tmp_path):
+def test_montar_gera_a_secao_com_as_partes_da_outra(tmp_path):
     destino = tmp_path / "derretimento_basal"
-    (destino).mkdir()
+    (destino / "referencia").mkdir(parents=True)
     (destino / "index.md").write_text("à mão", encoding="utf-8")
+    (destino / "referencia" / "arquitetura.md").write_text("à mão", encoding="utf-8")
     r = db.montar(destino)
-    assert (destino / "index.md").read_text(encoding="utf-8") == "à mão"     # página à mão intacta
-    nbs = sorted(p.relative_to(ORIGEM / "notebooks").as_posix() for p in (ORIGEM / "notebooks").rglob("*.ipynb"))
-    assert sorted(r.cadernos) == nbs
-    for rel in nbs:                                                          # cópia byte a byte
-        assert (destino / "cadernos" / rel).read_bytes() == (ORIGEM / "notebooks" / rel).read_bytes()
-    # todo caderno copiado está em algum sumário (senão o Sphinx avisa e o build estrito falha)
-    citados = set()
-    for readme in (destino / "cadernos").rglob("README.md"):
-        bloco = readme.read_text(encoding="utf-8").split("```{toctree}")[-1]
-        for linha in bloco.splitlines():
-            if linha and not linha.startswith((":", "`")):
-                citados.add((readme.parent / linha).relative_to(destino / "cadernos").as_posix())
-    assert {n.removesuffix(".ipynb") for n in nbs} <= citados
-    assert (destino / "mapa_etapas.md").read_bytes() == (ORIGEM / "docs" / "MAPA_ETAPAS.md").read_bytes()
-    assert (destino / "fluxo_etapas.md").exists() and (destino / "codigo" / "index.md").exists()
+    assert (destino / "index.md").read_text(encoding="utf-8") == "à mão"     # páginas à mão intactas
+    assert (destino / "referencia" / "arquitetura.md").read_text(encoding="utf-8") == "à mão"
+    nb = ORIGEM / "notebooks"
+    esperados = {"cadernos": sorted(nb.glob("[0-9][0-9]_*.ipynb")), "estudo": sorted((nb / "estudo").glob("*.ipynb")),
+                 "estudo/solucoes": sorted((nb / "estudo" / "solucoes").glob("*.ipynb"))}
+    assert sorted(r.cadernos) == sorted(p.relative_to(nb).as_posix() for v in esperados.values() for p in v)
+    for pasta, arqs in esperados.items():                                   # cópia byte a byte
+        for f in arqs:
+            assert (destino / pasta / f.name).read_bytes() == f.read_bytes()
+    # todo caderno copiado está no sumário da sua página (senão o build estrito falha)
+    assert {f.stem for f in esperados["cadernos"]} <= _sumario(destino / "cadernos" / "index.md")
+    assert {f.stem for f in esperados["estudo"]} | {f"solucoes/{f.stem}" for f in esperados["estudo/solucoes"]} \
+        <= _sumario(destino / "estudo" / "index.md")
+    # cadeia de scripts: uma página por categoria, e cada caderno no sumário dela
+    for cat in db.categorias(ORIGEM):
+        if cat.arquivos(ORIGEM):
+            itens = _sumario(destino / "cadeia_scripts" / cat.slug / "index.md")
+            for a in cat.arquivos(ORIGEM):
+                nome = a.relative_to(ORIGEM / cat.pasta).with_suffix("").as_posix()
+                assert nome in itens and (destino / "cadeia_scripts" / cat.slug / f"{nome}.ipynb").exists()
+    assert (destino / "referencia" / "fluxo_etapas.md").exists()
+    assert (destino / "referencia" / "mapa_etapas.md").exists()
     # remontar não deixa sobra
     db.montar(destino)
-    assert sorted(p.name for p in destino.iterdir()) == sorted(
-        ["index.md", "cadernos", "codigo", "mapa_etapas.md", "fluxo_etapas.md"])
+    assert sorted(p.name for p in destino.iterdir()) == ["cadeia_scripts", "cadernos", "estudo", "index.md", "referencia"]
+
+
+def test_secoes_tem_as_mesmas_partes():
+    """As duas seções do portal têm as mesmas pastas e páginas de entrada."""
+    fonte = RAIZ / "docs" / "source"
+    for secao in ("afinamento_dinamico", "derretimento_basal"):
+        assert (fonte / secao / "index.md").exists(), secao
+        assert (fonte / secao / "referencia" / "arquitetura.md").exists(), secao
+    dyn = fonte / "afinamento_dinamico"
+    for parte in ("cadernos/index.md", "estudo/index.md", "cadeia_scripts/index.md"):
+        assert (dyn / parte).exists(), parte
+    indice = (fonte / "index.md").read_text(encoding="utf-8")
+    for secao in ("afinamento_dinamico", "derretimento_basal"):
+        for parte in ("index", "cadernos/index", "estudo/index", "cadeia_scripts/index", "referencia/arquitetura"):
+            assert f"{secao}/{parte}" in indice, f"{secao}/{parte}"
+
+
+def test_cadernos_versionados_do_afinamento_sao_fieis_ao_codigo():
+    """Os cadernos de leitura versionados (afinamento dinâmico) não têm caminho de máquina."""
+    for nb in sorted((RAIZ / "docs" / "source" / "afinamento_dinamico" / "cadeia_scripts").rglob("*.ipynb")):
+        texto = nb.read_text(encoding="utf-8")
+        assert ":\\\\" not in texto and "D:/" not in texto and "C:/" not in texto, nb

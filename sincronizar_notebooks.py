@@ -1,44 +1,30 @@
-"""Sincroniza os Jupyter Notebooks didáticos de thwaites-dynamic-thinning/notebooks/
-para a árvore de fontes do Sphinx (docs/source/example_notebooks e docs/source/estudo).
+"""Refaz a seção "Afinamento dinâmico" do portal a partir de thwaites-dynamic-thinning.
 
-Não modifica nenhum arquivo no repositório de origem.
-Uso: python sincronizar_notebooks.py
+Copia os cadernos, a trilha de estudo e as soluções e gera um caderno de leitura por script e por
+módulo da biblioteca, em docs/source/afinamento_dinamico/ (ver portal/afinamento_dinamico.py). A
+seção é versionada aqui porque aquele repositório é privado; rode isto e faça o commit sempre que
+os cadernos ou os scripts de lá mudarem. Não altera nada no repositório de origem.
+
+O repositório é procurado em THWAITES_DYNAMIC_THINNING, depois na pasta irmã
+../thwaites-dynamic-thinning e depois em _externos/ (portal/fontes.py). Ele precisa estar sem
+alterações locais nas pastas lidas: o commit de origem vai nos links de cada caderno.
+
+Uso (da raiz do portal):
+    python sincronizar_notebooks.py
 """
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
 
-RAIZ_SITE = Path(__file__).resolve().parent
-ORIGEM = RAIZ_SITE.parent / "thwaites-dynamic-thinning" / "notebooks"
-DEST_EXEMPLOS = RAIZ_SITE / "docs" / "source" / "example_notebooks"
-DEST_ESTUDO = RAIZ_SITE / "docs" / "source" / "estudo"
+from portal import afinamento_dinamico
+
+DESTINO = Path(__file__).resolve().parent / "docs" / "source" / "afinamento_dinamico"
 
 
 def main() -> int:
-    if not ORIGEM.exists():
-        raise FileNotFoundError(f"Pasta de origem não encontrada: {ORIGEM}")
-
-    DEST_EXEMPLOS.mkdir(parents=True, exist_ok=True)
-    DEST_ESTUDO.mkdir(parents=True, exist_ok=True)
-
-    copiados = 0
-    # Notebooks principais 00..09
-    for nb in sorted(ORIGEM.glob("*.ipynb")):
-        shutil.copy2(nb, DEST_EXEMPLOS / nb.name)
-        copiados += 1
-
-    # Cadernos de estudo e soluções
-    estudo_orig = ORIGEM / "estudo"
-    if estudo_orig.exists():
-        for nb in sorted(estudo_orig.rglob("*.ipynb")):
-            rel = nb.relative_to(estudo_orig)
-            alvo = DEST_ESTUDO / rel
-            alvo.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(nb, alvo)
-            copiados += 1
-
-    print(f"Sincronizados {copiados} notebooks para {RAIZ_SITE / 'docs' / 'source'}.")
+    raiz, commit, cadernos, codigo = afinamento_dinamico.montar(DESTINO)
+    print(f"{len(cadernos)} cadernos e {len(codigo)} arquivos de código de {raiz} ({commit[:7]}) "
+          f"em {DESTINO}")
     return 0
 
 

@@ -19,3 +19,11 @@ O workflow `.github/workflows/docs.yml` permite publicar o mesmo site automatica
 - **2026.2 (Dezembro 2026):** seção **Derretimento basal**, lida de `thwaites-basal-melt-icesat2` a cada build: cadernos 00–07, trilha de estudo e soluções, um caderno de leitura por script e por módulo da biblioteca, fluxo das etapas (do `Snakefile`) e mapa das etapas. O site passa a ser refeito também uma vez por dia e quando aquele repositório avisa que mudou. O antigo site próprio do derretimento basal redireciona para cá.
 
 - **2026.3 (Dezembro 2026):** as seções "Simulação com dados reais do projeto" dos cadernos 01–09 do afinamento dinâmico e o caderno 10 passam a morar no `thwaites-dynamic-thinning`, executados lá com saídas gravadas, e chegam aqui pela sincronização. Cada seção agora recalcula um valor oficial a partir das partes de uma tabela real e o confere. Os cadernos 01–09 voltam a ter o resumo, as limitações e os exercícios, que a edição feita só no portal tinha substituído.
+
+- **2026.4 (Dezembro 2026):** as duas seções passam a ter a mesma estrutura, nas mesmas pastas
+  (`afinamento_dinamico/` e `derretimento_basal/`, cada uma com `cadernos/`, `estudo/`,
+  `cadeia_scripts/` e `referencia/`), e os cadernos de leitura dos scripts das duas saem do mesmo
+  gerador (`portal/cadeia.py`), sem caminho fixo de máquina e conferidos por teste contra o código
+  de origem. A cadeia do afinamento dinâmico ganha a biblioteca `thwaites_dyn`. O derretimento basal
+  passa a ter os cadernos 00–11. Os endereços antigos (`example_notebooks/`, `estudo/`,
+  `cadeia_scripts/`, `reference/`, `derretimento_basal/codigo/`) redirecionam para os novos.

@@ -24,7 +24,7 @@ cp config/caminhos.example.yaml config/caminhos.yaml   # depois edite as três p
 pytest
 ```
 
-Os cadernos 00–07 leem só `../outputs/tables` e rodam sem os dados brutos; os scripts da cadeia
+Os cadernos 00–11 leem só `../outputs/tables` e rodam sem os dados brutos; os scripts da cadeia
 precisam das pastas de `config/caminhos.yaml`.
 
 ## 3. Compilar este site de cadernos localmente

@@ -1,11 +1,28 @@
 # Contribuição e adição de novos cadernos
 
-## Como adicionar um novo caderno ao site
+## Como as duas seções são organizadas
 
-1. Crie ou atualize o arquivo `.ipynb` em `thwaites-dynamic-thinning/notebooks/` (ou diretamente em `docs/source/example_notebooks/`).
-2. Se o notebook vive em `thwaites-dynamic-thinning/notebooks/`, execute `python sincronizar_notebooks.py` para atualizar a cópia em `docs/source/`.
-3. Inclua o nome do notebook (sem a extensão `.ipynb`) no bloco ```` ```{toctree} ```` de `docs/source/index.md`.
-4. Recompile o site com `.\construir_site.ps1` (Windows) ou `sphinx-build -b html docs/source docs/build/html`.
+As seções **Afinamento dinâmico** e **Derretimento basal** têm as mesmas partes, nas mesmas pastas
+de `docs/source/<seção>/`:
+
+| Pasta | Conteúdo | Origem |
+|---|---|---|
+| `index.md` | visão geral da seção | escrita à mão |
+| `cadernos/` | cadernos didáticos e `index.md` (do README de `notebooks/`) | cópia de `notebooks/` |
+| `estudo/` | trilha de estudo, com `solucoes/` | cópia de `notebooks/estudo/` |
+| `cadeia_scripts/<categoria>/` | um caderno de leitura por script e por módulo da biblioteca | `portal/cadeia.py` |
+| `referencia/` | arquitetura e, no derretimento basal, fluxo e mapa das etapas | à mão e gerada |
+
+Um caderno novo em `notebooks/` de qualquer dos dois repositórios entra sozinho na sua seção: o
+sumário de `cadernos/index.md` é montado a partir dos arquivos. Não é preciso mexer no `index.md`.
+
+## Cadernos e código do afinamento dinâmico
+
+1. Crie ou atualize o caderno em `thwaites-dynamic-thinning/notebooks/`, execute-o lá e faça o commit.
+2. Rode `python sincronizar_notebooks.py` aqui: ele refaz `docs/source/afinamento_dinamico/cadernos/`,
+   `estudo/` e `cadeia_scripts/` a partir daquele repositório.
+3. Faça o commit aqui. Esta seção é versionada porque o repositório de origem é privado e o GitHub
+   Actions do portal não o baixa.
 
 ## Cadernos e código do derretimento basal
 
@@ -13,16 +30,14 @@
   o build os lê de `thwaites-basal-melt-icesat2` (pastas `notebooks/`, `scripts/`, `analises/`,
   `figuras/`, `src/` e `docs/MAPA_ETAPAS.md`). Para corrigir ou acrescentar um caderno, faça isso
   **naquele repositório**; o portal o pega no próximo build, sem mudar nada no `index.md`.
-- Em `docs/source/derretimento_basal/` só `index.md` e `arquitetura.md` são escritos à mão. O resto é
-  gerado e está no `.gitignore`.
+- Em `docs/source/derretimento_basal/` só `index.md` e `referencia/arquitetura.md` são escritos à mão.
+  O resto é gerado e está no `.gitignore`.
 - `python -m pytest tests` confere que cada caderno de código tem a mesma árvore sintática do
   arquivo de origem e que a seção cobre todos os scripts e cadernos do repositório.
 
 ```{note}
-Os cadernos do afinamento dinâmico em `docs/source/example_notebooks/` e `docs/source/estudo/` são
-cópias de `thwaites-dynamic-thinning/notebooks/`, feitas por `sincronizar_notebooks.py` (que
-`construir_site.ps1` chama). Edite-os **na origem**, execute-os lá e sincronize: uma edição feita só
-aqui é apagada na próxima sincronização.
+Os cadernos das duas seções são cópias. Edite-os **na origem** e execute-os lá: uma edição feita só
+aqui é apagada na próxima sincronização (afinamento dinâmico) ou no próximo build (derretimento basal).
 ```
 
 ## Regras de integridade científica

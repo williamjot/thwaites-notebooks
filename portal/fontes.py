@@ -63,3 +63,11 @@ BASAL = Fonte(
     url="https://github.com/williamjot/thwaites-basal-melt-icesat2",
     variavel="THWAITES_BASAL_MELT",
 )
+
+# Privado: o GitHub Actions do portal não o baixa. A seção do afinamento dinâmico é gerada numa
+# máquina que tem o clone (sincronizar_notebooks.py) e versionada aqui.
+DINAMICO = Fonte(
+    nome="thwaites-dynamic-thinning",
+    url="https://github.com/williamjot/thwaites-dynamic-thinning",
+    variavel="THWAITES_DYNAMIC_THINNING",
+)

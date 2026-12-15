@@ -3,10 +3,13 @@
 Arquitetura baseada no mesmo stack de documentação científica do icepyx
 (sphinx + sphinx_rtd_theme + myst_nb + sphinx_design + sphinx_copybutton).
 
-A seção "Derretimento basal" é montada aqui, no início de cada build, a partir do repositório
-thwaites-basal-melt-icesat2 (ver portal/derretimento_basal.py e portal/fontes.py). As páginas
-geradas ficam no .gitignore: o portal não guarda cópia dos cadernos nem do código daquele
-repositório.
+As duas seções têm a mesma estrutura (cadernos/, estudo/, cadeia_scripts/, referencia/). A seção
+"Derretimento basal" é montada aqui, no início de cada build, a partir do repositório
+thwaites-basal-melt-icesat2 (portal/derretimento_basal.py); as páginas geradas ficam no .gitignore.
+A seção "Afinamento dinâmico" é versionada (sincronizar_notebooks.py), porque a origem é privada.
+
+No fim do build, cada endereço antigo do portal (antes da reorganização em seções paralelas) ganha
+uma página que redireciona para o novo (ver ``_redirecionamentos``).
 """
 from __future__ import annotations
 
@@ -105,3 +108,66 @@ mathjax3_config = {
         "displayMath": [["$$", "$$"], ["\\[", "\\]"]],
     }
 }
+
+
+# -- Redirecionamento dos endereços antigos ------------------------------------
+_MODELO_REDIR = """<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Página movida</title>
+<meta http-equiv="refresh" content="0; url={url}"><link rel="canonical" href="{url}">
+<meta name="robots" content="noindex"><script>location.replace({url_js} + location.hash);</script>
+</head><body><p>Esta página mudou para <a href="{url}">{url}</a>.</p></body></html>
+"""
+
+
+def _redirecionamentos(app) -> dict[str, str]:
+    """Página antiga -> página nova (nomes de documento, sem .html), só para páginas novas que existem."""
+    docs = set(app.env.found_docs)
+    m: dict[str, str] = {
+        "reference/arquitetura": "afinamento_dinamico/referencia/arquitetura",
+        "reference/constantes": "afinamento_dinamico/referencia/constantes",
+        "reference/repositorios": "about/repositorios",
+        "cadeia_scripts/index": "afinamento_dinamico/cadeia_scripts/index",
+        "derretimento_basal/arquitetura": "derretimento_basal/referencia/arquitetura",
+        "derretimento_basal/fluxo_etapas": "derretimento_basal/referencia/fluxo_etapas",
+        "derretimento_basal/mapa_etapas": "derretimento_basal/referencia/mapa_etapas",
+        "derretimento_basal/cadernos/README": "derretimento_basal/cadernos/index",
+        "derretimento_basal/cadernos/estudo/README": "derretimento_basal/estudo/index",
+        "derretimento_basal/codigo/index": "derretimento_basal/cadeia_scripts/index",
+    }
+    for d in docs:
+        if d.startswith("afinamento_dinamico/cadernos/") and not d.endswith("/index"):
+            m["example_notebooks/" + d.rsplit("/", 1)[1]] = d
+        elif d.startswith("afinamento_dinamico/estudo/") and not d.endswith("/index"):
+            m[d.removeprefix("afinamento_dinamico/")] = d
+        elif d.startswith("afinamento_dinamico/cadeia_scripts/"):
+            m[d.removeprefix("afinamento_dinamico/")] = d
+        elif d.startswith("derretimento_basal/estudo/") and not d.endswith("/index"):
+            m["derretimento_basal/cadernos/estudo/" + d.removeprefix("derretimento_basal/estudo/")] = d
+    # derretimento_basal/codigo/<pasta do repositório>/<arquivo> -> cadeia_scripts/<categoria>/<arquivo>
+    from portal.derretimento_basal import CATEGORIAS
+    for cat in CATEGORIAS:
+        m[f"derretimento_basal/codigo/{cat.pasta}/index"] = f"derretimento_basal/cadeia_scripts/{cat.slug}/index"
+        pref = f"derretimento_basal/cadeia_scripts/{cat.slug}/"
+        for d in docs:
+            if d.startswith(pref) and not d.endswith("/index"):
+                m[f"derretimento_basal/codigo/{cat.pasta}/{d.removeprefix(pref)}"] = d
+    return {velha: nova for velha, nova in m.items() if nova in docs and velha not in docs}
+
+
+def _gravar_redirecionamentos(app, excecao) -> None:
+    if excecao or app.builder.format != "html":
+        return
+    import html as _html
+    import posixpath
+    n = 0
+    for velha, nova in _redirecionamentos(app).items():
+        url = posixpath.relpath(nova, posixpath.dirname(velha) or ".") + ".html"
+        alvo = Path(app.outdir) / f"{velha}.html"
+        alvo.parent.mkdir(parents=True, exist_ok=True)
+        alvo.write_text(_MODELO_REDIR.format(url=_html.escape(url, quote=True), url_js=repr(url)), encoding="utf-8")
+        n += 1
+    print(f"[portal] {n} páginas de redirecionamento dos endereços antigos")
+
+
+def setup(app):
+    app.connect("build-finished", _gravar_redirecionamentos)
