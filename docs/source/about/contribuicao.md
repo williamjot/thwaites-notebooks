@@ -26,9 +26,9 @@ sumário de `cadernos/index.md` é montado a partir dos arquivos. Não é precis
 
 ## Cadernos e código do derretimento basal
 
-- Os cadernos, o código e o mapa das etapas da seção **Derretimento basal** não são guardados aqui:
+- Os cadernos e o código da seção **Derretimento basal** não são guardados aqui:
   o build os lê de `thwaites-basal-melt-icesat2` (pastas `notebooks/`, `scripts/`, `analises/`,
-  `figuras/`, `src/` e `docs/MAPA_ETAPAS.md`). Para corrigir ou acrescentar um caderno, faça isso
+  `figuras/`, `src/` e o `Snakefile`). Para corrigir ou acrescentar um caderno, faça isso
   **naquele repositório**; o portal o pega no próximo build, sem mudar nada no `index.md`.
 - Em `docs/source/derretimento_basal/` só `index.md` e `referencia/arquitetura.md` são escritos à mão.
   O resto é gerado e está no `.gitignore`.

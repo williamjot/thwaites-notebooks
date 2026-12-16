@@ -129,7 +129,10 @@ def _redirecionamentos(app) -> dict[str, str]:
         "cadeia_scripts/index": "afinamento_dinamico/cadeia_scripts/index",
         "derretimento_basal/arquitetura": "derretimento_basal/referencia/arquitetura",
         "derretimento_basal/fluxo_etapas": "derretimento_basal/referencia/fluxo_etapas",
-        "derretimento_basal/mapa_etapas": "derretimento_basal/referencia/mapa_etapas",
+        "derretimento_basal/mapa_etapas": "derretimento_basal/referencia/fluxo_etapas",
+        "derretimento_basal/referencia/mapa_etapas": "derretimento_basal/referencia/fluxo_etapas",
+        "derretimento_basal/cadernos/04_advecao_e_ajuste_de_meng":
+            "derretimento_basal/cadernos/04_advecao_e_ajuste_de_superficie",
         "derretimento_basal/cadernos/README": "derretimento_basal/cadernos/index",
         "derretimento_basal/cadernos/estudo/README": "derretimento_basal/estudo/index",
         "derretimento_basal/codigo/index": "derretimento_basal/cadeia_scripts/index",

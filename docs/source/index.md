@@ -72,7 +72,6 @@ derretimento_basal/estudo/index
 derretimento_basal/cadeia_scripts/index
 derretimento_basal/referencia/arquitetura
 derretimento_basal/referencia/fluxo_etapas
-derretimento_basal/referencia/mapa_etapas
 ```
 
 ```{toctree}

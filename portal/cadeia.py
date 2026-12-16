@@ -28,7 +28,7 @@ class Etapa:
     script: str
     deps: list[str]
     config: str | None
-    ident: str          # comentário da linha no Snakefile (no derretimento basal, o identificador do pré-registro)
+    ident: str          # comentário da linha no Snakefile
 
 
 @dataclass(frozen=True)

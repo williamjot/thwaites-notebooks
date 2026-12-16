@@ -7,13 +7,14 @@ Shelf (TEIS) até 20 km a jusante da linha de aterramento, só em gelo ainda coe
 
 ```{admonition} De onde vem esta seção
 :class: note
-Nada aqui é escrito no portal. A cada build, os cadernos, o código e o mapa das etapas são lidos de
+Nada aqui é escrito no portal. A cada build, os cadernos, o código e o fluxo das etapas são lidos de
 {{ basal_origem }}. Para corrigir um caderno ou um script, corrija-o naquele repositório.
 ```
 
 ## Método em uma equação
 
-O derretimento é calculado em referencial lagrangiano. O bordo livre do ATL06 vira espessura
+O derretimento é calculado em referencial lagrangiano, como em trabalhos anteriores com altimetria
+sobre plataformas de gelo (Dutrieux et al., 2013; Moholdt et al., 2014; Shean et al., 2019). O bordo livre do ATL06 vira espessura
 hidrostática, as parcelas de gelo são advectadas com a velocidade do ITS_LIVE, e a variação de
 espessura ao longo de cada parcela é combinada com a divergência do fluxo e o balanço de massa de
 superfície:
@@ -23,8 +24,8 @@ m = \frac{\mathrm{SMB}}{\rho_i} - \frac{DH}{Dt} - H\,\nabla\!\cdot\!\mathbf{v}
 $$
 
 Uma caixa de fluxo euleriana no tronco (etapa `dividir_caixa_fluxo`) serve de controle
-independente. Todo teste foi escrito no pré-registro (`docs/PRE_REGISTRO.md`) antes de ser rodado,
-e teste que falhou aparece como falho.
+independente. Cada escolha do método e a evidência que a sustenta estão em `docs/ESCOLHAS.md`, e
+teste que falhou aparece como falho.
 
 ## Onde estão os números
 
@@ -39,7 +40,7 @@ com dados sintéticos e terminam lendo essas tabelas.
 O repositório do derretimento basal lê **dados** do `thwaites-dynamic-thinning`: extratos ATL06,
 polígonos MEaSUREs, firn e SMB, a geometria da caixa de fluxo e, só na caixa de fluxo, o campo de
 dh/dt de 1 km, usado para atualizar a espessura nas células que não flutuam. A cadeia lagrangiana
-não usa esse campo. O código que vinha de lá (a reprodução do método de Meng et al. 2025 e a caixa
+não usa esse campo. O código que vem de lá (o núcleo lagrangiano e a caixa
 de fluxo) está copiado no pacote `derretimento_basal`, com o corpo das funções conferido por hash.
 Detalhes em [Arquitetura](referencia/arquitetura.md).
 
@@ -70,7 +71,7 @@ Cada script da cadeia e cada módulo de `derretimento_basal` como caderno de lei
 :::{grid-item-card} Referência
 :link: referencia/arquitetura
 :link-type: doc
-Arquitetura do repositório, fluxo das etapas do `Snakefile` e mapa das etapas do pré-registro.
+Arquitetura do repositório e fluxo das etapas do `Snakefile`.
 :::
 ::::
 
@@ -82,7 +83,7 @@ Arquitetura do repositório, fluxo das etapas do `Snakefile` e mapa das etapas d
   o conteúdo de ar do firn fica constante depois de 2025, e janelas mais curtas mudam o valor do tronco.
 - **Faixa 0–1 km do tronco.** Oscila entre períodos e fica na zona de flexão; não é interpretada.
 - **Advecção.** Uma velocidade errada desloca as parcelas e enviesa o ajuste da variação de espessura.
-- **Dados de figura.** Alguns CSV de `outputs/figures/dados/` vêm de uma sessão interativa anterior,
+- **Dados de figura.** Alguns CSV de `outputs/figures/dados/` vêm de uma sessão interativa,
   sem script que os grave.
 
 A lista completa está em "Limitações conhecidas" no README do repositório.

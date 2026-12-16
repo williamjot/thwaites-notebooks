@@ -139,7 +139,6 @@ def test_montar_gera_a_secao_com_as_partes_da_outra(tmp_path):
                 nome = a.relative_to(ORIGEM / cat.pasta).with_suffix("").as_posix()
                 assert nome in itens and (destino / "cadeia_scripts" / cat.slug / f"{nome}.ipynb").exists()
     assert (destino / "referencia" / "fluxo_etapas.md").exists()
-    assert (destino / "referencia" / "mapa_etapas.md").exists()
     # remontar não deixa sobra
     db.montar(destino)
     assert sorted(p.name for p in destino.iterdir()) == ["cadeia_scripts", "cadernos", "estudo", "index.md", "referencia"]

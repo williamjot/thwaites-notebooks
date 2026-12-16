@@ -8,25 +8,26 @@ reutilizável, scripts que só orquestram, parâmetros declarados em YAML, ordem
 
 | Pasta | Papel |
 |---|---|
-| `src/derretimento_basal/` | Biblioteca (`pip install -e .`): `caminhos`, `config`, `constantes`, `geometria/`, `espessura/`, `forcantes/`, `derretimento/`, e o código copiado do irmão (`metodo_meng2025`, `caixa_aterramento`, `massa_*`) |
+| `src/derretimento_basal/` | Biblioteca (`pip install -e .`): `caminhos`, `config`, `constantes`, `geometria/`, `espessura/`, `forcantes/`, `derretimento/`, e o código copiado do irmão (`nucleo_lagrangiano`, `caixa_aterramento`, `massa_*`) |
 | `scripts/` | Cadeia principal: `preparo/`, `erro_hidrostatico/`, `derretimento/` |
 | `analises/verificacao_independente/` | Os dois controles independentes: métodos alternativos (`comparar_metodos_derretimento`) e sub-caixas da caixa de fluxo (`dividir_caixa_fluxo`) |
 | `config/` | Parâmetros em YAML, um arquivo por pasta de scripts, uma seção por script |
 | `figuras/` | Dados das figuras em Python (`dados/`), figuras do artigo em R (`artigo/`) e do relatório (`relatorio/`) |
 | `outputs/` | `tables/` (resultados versionados) e `figures/` |
 | `notebooks/` | Cadernos 00–11 e a trilha de estudo (a fonte das páginas [Cadernos](../cadernos/index.md) e [Trilha de estudo](../estudo/index.md)) |
-| `docs/` | Pré-registro, registro de decisões, mapa das etapas, métodos e relatório |
-| `tests/` | Organização, integridade número × tabela e cópias do irmão (`pytest`) |
+| `docs/` | Escolhas do método (`ESCOLHAS.md`), métodos e relatório |
+| `tests/` | Organização, integridade número × tabela, cópias do irmão e cadernos (`pytest`) |
 | `Snakefile` | Ordem e dependências das etapas (alvos `cadeia`, `analises`, `figuras`, `tudo`) |
 
 ## Regras
 
 - **Script = orquestração.** Nenhum script importa outro; o código usado por mais de uma etapa fica
   na biblioteca.
-- **Nome = verbo no infinitivo + objeto, sem número.** A ordem está no `Snakefile`; o identificador do
-  pré-registro (L02…L13) fica num comentário de cada etapa e no [mapa das etapas](mapa_etapas.md).
+- **Nome = verbo no infinitivo + objeto, sem número.** A ordem está no `Snakefile` e no
+  [fluxo das etapas](fluxo_etapas.md). Tabelas e arquivos intermediários começam pelo assunto da
+  etapa que os grava.
 - **Parâmetros em `config/<pasta>.yaml`**, lidos com `config.parametros("<pasta>", "<script>")`.
-- **Cabeçalho.** Cada script começa com um docstring: método, entradas, saídas, critérios e uso. É
+- **Cabeçalho.** Cada script começa com um docstring: método, entradas, saídas e uso. É
   esse docstring que abre cada caderno da [Cadeia de scripts](../cadeia_scripts/index.md).
 
 ## Constantes
@@ -41,7 +42,7 @@ Em `derretimento_basal.constantes`:
 | Topografia dinâmica média (`MDT`) | — | $-1{,}65$ | m |
 
 A caixa de fluxo copiada do irmão usa $\rho_w = 1027\ \mathrm{kg\,m^{-3}}$ no próprio módulo (exceção
-registrada no repositório). A caixa da língua e a grade de 1 km estão em
+declarada no repositório). A caixa da língua e a grade de 1 km estão em
 `derretimento_basal.geometria.dominio`, em EPSG:3031.
 
 ## O que vem do thwaites-dynamic-thinning
@@ -50,7 +51,7 @@ registrada no repositório). A caixa da língua e a grade de 1 km estão em
   MEaSUREs, firn (IMAU-FDM, GEMB), SMB (RACMO, GEMB), a geometria da caixa de fluxo (BedMachine) e,
   só na caixa de fluxo (`dividir_caixa_fluxo`), o campo de dh/dt de 1 km (`data/grade/dhdt_1000m.nc`), que atualiza a
   espessura nas células que não flutuam. A cadeia lagrangiana não usa esse campo.
-- **Código copiado**, não importado: `metodo_meng2025.py`, `caixa_aterramento.py`, `massa_firn_gia.py`
+- **Código copiado**, não importado: `nucleo_lagrangiano.py`, `caixa_aterramento.py`, `massa_firn_gia.py`
   e `massa_entrada_saida.py`, com o corpo das funções igual ao do commit de origem (hash da árvore
   sintática conferido por `tests/test_copias_irmao.py`).
 
@@ -65,7 +66,6 @@ thwaites-basal-melt-icesat2                      thwaites-notebooks (este portal
   notebooks/estudo/ (com solucoes/)      ── cópia ──▶  derretimento_basal/estudo/
   scripts/, analises/, figuras/          ── vista ──▶  derretimento_basal/cadeia_scripts/<categoria>/
   src/derretimento_basal/                ── vista ──▶  derretimento_basal/cadeia_scripts/biblioteca/
-  docs/MAPA_ETAPAS.md                    ── cópia ──▶  derretimento_basal/referencia/mapa_etapas.md
   Snakefile (ETAPAS)                     ── tabela ─▶  derretimento_basal/referencia/fluxo_etapas.md
 ```
 

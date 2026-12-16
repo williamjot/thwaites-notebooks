@@ -8,15 +8,13 @@ A seção tem as mesmas partes da seção "Afinamento dinâmico", nas mesmas pas
   ``estudo/index.md`` tirado de ``notebooks/estudo/README.md``;
 - ``cadeia_scripts/``: um caderno de leitura por script e por módulo da biblioteca, por categoria,
   gerado por ``portal.cadeia`` (o mesmo gerador da seção do afinamento dinâmico);
-- ``referencia/fluxo_etapas.md`` (tabela do dicionário ``ETAPAS`` do ``Snakefile``) e
-  ``referencia/mapa_etapas.md`` (cópia de ``docs/MAPA_ETAPAS.md``).
+- ``referencia/fluxo_etapas.md``: tabela do dicionário ``ETAPAS`` do ``Snakefile``.
 
 Lê (nunca escreve) no repositório de origem. Tudo isso está no .gitignore e é apagado e refeito a
 cada build. As páginas escritas à mão (``index.md`` e ``referencia/arquitetura.md``) não são tocadas.
 """
 from __future__ import annotations
 
-import re
 import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -25,8 +23,8 @@ from portal import cadeia, fontes
 from portal.cadeia import Categoria, Etapa
 
 FONTE = fontes.BASAL
-LIDOS = ("notebooks", "scripts", "analises", "figuras", "src", "docs/MAPA_ETAPAS.md", "Snakefile")
-GERADOS = ("cadernos", "estudo", "cadeia_scripts", "referencia/fluxo_etapas.md", "referencia/mapa_etapas.md")
+LIDOS = ("notebooks", "scripts", "analises", "figuras", "src", "Snakefile")
+GERADOS = ("cadernos", "estudo", "cadeia_scripts", "referencia/fluxo_etapas.md")
 
 CATEGORIAS = [
     Categoria("preparo", "Preparo da base", "scripts/preparo"),
@@ -69,10 +67,9 @@ def categorias(raiz: Path) -> list[Categoria]:
 def escrever_fluxo(etapas: list[Etapa], destino: Path) -> None:
     linhas = ["# Fluxo das etapas", "",
               "Tirado do dicionário `ETAPAS` do `Snakefile` de `thwaites-basal-melt-icesat2`, na ordem em "
-              "que aparece lá. A última coluna é o identificador da etapa no pré-registro (comentário de "
-              "cada linha), que liga o código aos critérios escritos antes de cada teste; a correspondência "
-              "completa está no [mapa das etapas](mapa_etapas.md).", "",
-              "| Etapa | Script | Depende de | Parâmetros | Pré-registro |", "|---|---|---|---|---|"]
+              "que aparece lá. As escolhas do método e o porquê de cada uma estão em "
+              f"[`docs/ESCOLHAS.md`]({FONTE.link('docs/ESCOLHAS.md')}).", "",
+              "| Etapa | Script | Depende de | Parâmetros |", "|---|---|---|---|"]
     por_pasta = {c.pasta: c.slug for c in CATEGORIAS}
     for e in etapas:
         pasta, nome = e.script.rsplit("/", 1)
@@ -81,30 +78,9 @@ def escrever_fluxo(etapas: list[Etapa], destino: Path) -> None:
                 else f"`{e.script}`")
         deps = ", ".join(f"`{d}`" for d in e.deps) or "—"
         cfg = f"`config/{e.config}.yaml`" if e.config else "—"
-        linhas.append(f"| `{e.nome}` | {link} | {deps} | {cfg} | {e.ident or '—'} |")
+        linhas.append(f"| `{e.nome}` | {link} | {deps} | {cfg} |")
     (destino / "referencia").mkdir(parents=True, exist_ok=True)
     (destino / "referencia" / "fluxo_etapas.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
-
-
-def copiar_mapa(raiz: Path, destino: Path) -> None:
-    """Copia docs/MAPA_ETAPAS.md; links relativos para arquivos do repositório viram links do GitHub."""
-    texto = (raiz / "docs" / "MAPA_ETAPAS.md").read_text(encoding="utf-8")
-
-    def absoluto(m: re.Match) -> str:
-        alvo = m.group(2)
-        if re.match(r"[a-z]+:", alvo) or alvo.startswith("#"):
-            return m.group(0)
-        partes: list[str] = []
-        for p in (Path("docs") / alvo).as_posix().split("/"):
-            if p == "..":
-                partes.pop()
-            elif p != ".":
-                partes.append(p)
-        return f"[{m.group(1)}]({FONTE.link('/'.join(partes))})"
-
-    texto = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", absoluto, texto)
-    (destino / "referencia").mkdir(parents=True, exist_ok=True)
-    (destino / "referencia" / "mapa_etapas.md").write_text(texto, encoding="utf-8")
 
 
 # --------------------------------------------------------------------------- montagem
@@ -128,5 +104,4 @@ def montar(destino: Path) -> Resultado:
               f"`{FONTE.nome}`, como caderno de leitura dividido por função. Os originais não mudam; "
               "a ordem de execução está no [fluxo das etapas](../referencia/fluxo_etapas.md).")
     escrever_fluxo(etapas_do_snakefile(raiz), destino)
-    copiar_mapa(raiz, destino)
     return r
